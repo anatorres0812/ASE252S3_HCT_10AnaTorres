@@ -1,0 +1,56 @@
+
+<section class="productos" id="productos">
+  <div class="productos-container">
+
+    <!-- ENCABEZADO -->
+    <div class="productos-header">
+      <span class="etiqueta">NUESTROS SERVICIOS</span>
+
+      <h2>
+        Soluciones para cada
+        <span>tipo de envío.</span>
+      </h2>
+
+      <p>
+        En ValExpress contamos con diferentes alternativas
+        para gestionar tus paquetes de manera organizada,
+        segura y eficiente.
+      </p>
+    </div>
+
+    <!-- TARJETAS DE SERVICIOS -->
+    <div class="servicios-grid">
+      <article
+        class="servicio-card"
+        *ngFor="let servicio of servicios"
+      >
+        <div class="servicio-superior">
+          <span class="servicio-numero">
+            {{ servicio.numero }}
+          </span>
+
+          <span class="servicio-icono">
+            {{ servicio.icono }}
+          </span>
+        </div>
+
+        <div class="servicio-contenido">
+          <h3>{{ servicio.titulo }}</h3>
+
+          <p>{{ servicio.descripcion }}</p>
+
+          <div class="servicio-caracteristica">
+            <span class="check">✓</span>
+            {{ servicio.caracteristica }}
+          </div>
+        </div>
+
+        <a href="#registro" class="servicio-enlace">
+          Solicitar servicio
+          <span>→</span>
+        </a>
+      </article>
+    </div>
+
+  </div>
+</section>

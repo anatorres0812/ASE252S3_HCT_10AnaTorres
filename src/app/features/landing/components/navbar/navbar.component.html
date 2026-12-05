@@ -1,0 +1,39 @@
+
+<header class="navbar">
+  <div class="navbar-container">
+
+    <a href="#inicio" class="navbar-logo" (click)="cerrarMenu()">
+      <span class="logo-icon">V</span>
+      <span class="logo-text">Val<span>Express</span></span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="alternarMenu()"
+      [attr.aria-expanded]="menuAbierto"
+      aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="navbar-links" [class.active]="menuAbierto">
+      <a
+        *ngFor="let enlace of enlaces"
+        [href]="enlace.ruta"
+        (click)="cerrarMenu()">
+        {{ enlace.nombre }}
+      </a>
+    </nav>
+
+    <a
+      href="#registro"
+      class="navbar-button"
+      (click)="cerrarMenu()">
+      Registrar envío
+      <span>⟶</span>
+    </a>
+
+  </div>
+</header>

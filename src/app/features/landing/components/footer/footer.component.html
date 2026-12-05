@@ -1,0 +1,114 @@
+
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <div class="footer-grid">
+
+      <!-- MARCA -->
+      <div class="footer-brand">
+
+        <a href="#inicio" class="logo">
+          <span class="logo-icon">V</span>
+          <span>Val<span>Express</span></span>
+        </a>
+
+        <p class="brand-description">
+          Conectamos destinos y acercamos personas.
+          Gestionamos tus envíos y paquetes con
+          confianza, seguridad y rapidez.
+        </p>
+
+        <div class="estado-servicio">
+          <span class="punto"></span>
+          Tu confianza, nuestra prioridad
+        </div>
+
+      </div>
+
+      <!-- NAVEGACIÓN -->
+      <div class="footer-columna">
+
+        <h3>Explorar</h3>
+
+        <ul>
+          <li *ngFor="let enlace of enlaces">
+            <a [href]="enlace.destino">
+              {{ enlace.nombre }}
+            </a>
+          </li>
+        </ul>
+
+      </div>
+
+      <!-- SERVICIOS -->
+      <div class="footer-columna">
+
+        <h3>Nuestros servicios</h3>
+
+        <ul>
+          <li *ngFor="let servicio of servicios">
+            <span class="flecha">›</span>
+            {{ servicio }}
+          </li>
+        </ul>
+
+      </div>
+
+      <!-- CONTACTO -->
+      <div class="footer-columna">
+
+        <h3>Contáctanos</h3>
+
+        <div class="contacto-item">
+          <span class="contacto-icono">✉</span>
+          <div>
+            <small>Correo electrónico</small>
+            <a [href]="'mailto:' + correo">
+              {{ correo }}
+            </a>
+          </div>
+        </div>
+
+        <div class="contacto-item">
+          <span class="contacto-icono">☎</span>
+          <div>
+            <small>Teléfono</small>
+            <a [href]="'tel:' + telefono">
+              {{ telefono }}
+            </a>
+          </div>
+        </div>
+
+        <div class="contacto-item">
+          <span class="contacto-icono">⌖</span>
+          <div>
+            <small>Cobertura</small>
+            <p>Envíos a nivel nacional</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SEPARADOR -->
+    <div class="footer-separador"></div>
+
+    <!-- PIE -->
+    <div class="footer-bottom">
+
+      <p>
+        © {{ anioActual }} ValExpress.
+        Todos los derechos reservados.
+      </p>
+
+      <div class="footer-bottom-links">
+        <a href="#inicio">Volver al inicio ↑</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>

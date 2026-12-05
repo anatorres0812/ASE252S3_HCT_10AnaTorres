@@ -1,0 +1,333 @@
+
+<section class="gestion-envios">
+
+  <div class="pagina-encabezado">
+    <div>
+      <span class="etiqueta">PANEL DE CONTROL / ENVÍOS</span>
+      <h1>Gestión de <span>envíos</span></h1>
+      <p>Administra, consulta y controla todos los paquetes de ValExpress.</p>
+    </div>
+
+    <div class="botones-exportacion">
+      <button class="btn-exportar" (click)="exportarCSV()">
+        ↓ Exportar CSV
+      </button>
+
+      <button class="btn-exportar btn-exportar-pdf" (click)="exportarPDF()">
+        ↓ Exportar PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- ESTADÍSTICAS -->
+  <div class="estadisticas">
+
+    <article class="estadistica">
+      <div class="estadistica-icono azul">📦</div>
+      <div>
+        <span>Total de envíos</span>
+        <h2>{{ totalActivos + totalInactivos }}</h2>
+      </div>
+    </article>
+
+    <article class="estadistica">
+      <div class="estadistica-icono verde">✓</div>
+      <div>
+        <span>Envíos activos</span>
+        <h2>{{ totalActivos }}</h2>
+      </div>
+    </article>
+
+    <article class="estadistica">
+      <div class="estadistica-icono naranja">🚚</div>
+      <div>
+        <span>En tránsito</span>
+        <h2>{{ totalTransito }}</h2>
+      </div>
+    </article>
+
+    <article class="estadistica">
+      <div class="estadistica-icono morado">📍</div>
+      <div>
+        <span>Entregados</span>
+        <h2>{{ totalEntregados }}</h2>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- TABLA -->
+  <div class="panel-tabla">
+
+    <div class="panel-encabezado">
+      <div>
+        <h2>Listado de paquetes</h2>
+        <p>Consulta y administra los registros de envío.</p>
+      </div>
+
+      <div class="selector-vista">
+        <button
+          [class.activo]="!mostrarInactivos"
+          (click)="cambiarVista(false)">
+          Activos
+        </button>
+
+        <button
+          [class.activo]="mostrarInactivos"
+          (click)="cambiarVista(true)">
+          Eliminados ({{ totalInactivos }})
+        </button>
+      </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filtros">
+
+      <div class="campo-busqueda">
+        <span>⌕</span>
+        <input
+          type="text"
+          [(ngModel)]="busqueda"
+          placeholder="Buscar por código, remitente, destinatario o documento..."
+          maxlength="100"
+          aria-label="Buscar envíos">
+      </div>
+
+      <select [(ngModel)]="filtroEstado" aria-label="Filtrar por estado">
+        <option value="">Todos los estados</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="En tránsito">En tránsito</option>
+        <option value="Entregado">Entregado</option>
+        <option value="Cancelado">Cancelado</option>
+      </select>
+
+      <select [(ngModel)]="filtroDepartamento" aria-label="Filtrar por departamento">
+        <option value="">Todos los departamentos</option>
+        <option *ngFor="let departamento of departamentos" [value]="departamento">
+          {{ departamento }}
+        </option>
+      </select>
+
+      <button class="btn-limpiar" (click)="limpiarFiltros()">
+        Limpiar
+      </button>
+
+    </div>
+
+    <!-- RESULTADOS -->
+    <div class="tabla-informacion">
+      <span>
+        Mostrando <strong>{{ enviosFiltrados.length }}</strong> registros
+      </span>
+
+      <span class="orden-fecha">Ordenados por fecha reciente ↓</span>
+    </div>
+
+    <div class="tabla-scroll">
+
+      <table>
+        <thead>
+          <tr>
+            <th>CÓDIGO</th>
+            <th>DESTINATARIO</th>
+            <th>UBICACIÓN</th>
+            <th>SERVICIO</th>
+            <th>FECHA</th>
+            <th>ESTADO</th>
+            <th>ACCIONES</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let envio of enviosFiltrados">
+
+            <td>
+              <strong class="codigo">{{ envio.codigo }}</strong>
+            </td>
+
+            <td>
+              <div class="persona">
+                <strong>{{ envio.destinatario }}</strong>
+                <small>{{ envio.documento }}</small>
+              </div>
+            </td>
+
+            <td>
+              <div class="ubicacion">
+                <strong>{{ envio.departamento }}</strong>
+                <small>{{ envio.provincia }} / {{ envio.distrito }}</small>
+              </div>
+            </td>
+
+            <td>
+              <span class="tipo-servicio">{{ envio.tipoServicio }}</span>
+            </td>
+
+            <td>
+              <span class="fecha">
+                {{ envio.fecha | date:'dd/MM/yyyy' }}
+              </span>
+            </td>
+
+            <td>
+              <span
+                class="estado"
+                [ngClass]="{
+                  'pendiente': envio.estado === 'Pendiente',
+                  'transito': envio.estado === 'En tránsito',
+                  'entregado': envio.estado === 'Entregado',
+                  'cancelado': envio.estado === 'Cancelado'
+                }">
+                {{ envio.estado }}
+              </span>
+            </td>
+
+            <td>
+              <div class="acciones">
+
+                <button
+                  class="accion ver"
+                  title="Ver detalle"
+                  (click)="verDetalle(envio)">
+                  👁
+                </button>
+
+                <select
+                  *ngIf="!mostrarInactivos"
+                  class="select-estado"
+                  [ngModel]="envio.estado"
+                  (ngModelChange)="cambiarEstado(envio, $event)"
+                  aria-label="Cambiar estado">
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="En tránsito">En tránsito</option>
+                  <option value="Entregado">Entregado</option>
+                  <option value="Cancelado">Cancelado</option>
+                </select>
+
+                <button
+                  *ngIf="!mostrarInactivos"
+                  class="accion eliminar"
+                  title="Eliminar"
+                  (click)="eliminarEnvio(envio)">
+                  ✕
+                </button>
+
+                <button
+                  *ngIf="mostrarInactivos"
+                  class="accion restaurar"
+                  title="Restaurar"
+                  (click)="restaurarEnvio(envio)">
+                  ↻
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="enviosFiltrados.length === 0">
+            <td colspan="7" class="sin-resultados">
+              <span>📦</span>
+              <strong>No se encontraron envíos</strong>
+              <small>Prueba cambiando los filtros de búsqueda.</small>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- DETALLE -->
+  <div
+    class="modal-fondo"
+    *ngIf="mostrarDetalle && envioSeleccionado"
+    (click)="cerrarDetalle()">
+
+    <div class="modal-detalle" (click)="$event.stopPropagation()">
+
+      <div class="modal-encabezado">
+        <div>
+          <span>INFORMACIÓN DEL PAQUETE</span>
+          <h2>Detalle del envío</h2>
+        </div>
+
+        <button (click)="cerrarDetalle()">✕</button>
+      </div>
+
+      <div class="detalle-codigo">
+        <span>CÓDIGO DE SEGUIMIENTO</span>
+        <strong>{{ envioSeleccionado.codigo }}</strong>
+      </div>
+
+      <div class="detalle-grid">
+
+        <div>
+          <small>Remitente</small>
+          <strong>{{ envioSeleccionado.remitente }}</strong>
+        </div>
+
+        <div>
+          <small>Destinatario</small>
+          <strong>{{ envioSeleccionado.destinatario }}</strong>
+        </div>
+
+        <div>
+          <small>Documento</small>
+          <strong>{{ envioSeleccionado.documento }}</strong>
+        </div>
+
+        <div>
+          <small>Teléfono</small>
+          <strong>{{ envioSeleccionado.telefono }}</strong>
+        </div>
+
+        <div>
+          <small>Peso del paquete</small>
+          <strong>{{ envioSeleccionado.peso }} kg</strong>
+        </div>
+
+        <div>
+          <small>Tipo de servicio</small>
+          <strong>{{ envioSeleccionado.tipoServicio }}</strong>
+        </div>
+
+        <div>
+          <small>Departamento</small>
+          <strong>{{ envioSeleccionado.departamento }}</strong>
+        </div>
+
+        <div>
+          <small>Provincia</small>
+          <strong>{{ envioSeleccionado.provincia }}</strong>
+        </div>
+
+        <div>
+          <small>Distrito</small>
+          <strong>{{ envioSeleccionado.distrito }}</strong>
+        </div>
+
+        <div>
+          <small>Fecha de registro</small>
+          <strong>{{ envioSeleccionado.fecha | date:'dd/MM/yyyy HH:mm' }}</strong>
+        </div>
+
+        <div class="detalle-direccion">
+          <small>Dirección de entrega</small>
+          <strong>{{ envioSeleccionado.direccion }}</strong>
+        </div>
+
+      </div>
+
+      <div class="detalle-pie">
+        <span>Estado: {{ envioSeleccionado.estado }}</span>
+        <button (click)="cerrarDetalle()">Cerrar</button>
+      </div>
+
+    </div>
+  </div>
+
+</section>

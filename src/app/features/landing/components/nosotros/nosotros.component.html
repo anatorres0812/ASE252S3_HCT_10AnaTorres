@@ -1,0 +1,162 @@
+
+<section class="nosotros" id="nosotros">
+
+  <div class="nosotros-container">
+
+    <!-- ENCABEZADO -->
+    <div class="nosotros-encabezado">
+      <span class="etiqueta-seccion">CONÓCENOS</span>
+
+      <h2>
+        Somos <span>ValExpress</span>
+      </h2>
+
+      <p>
+        Conectamos personas, destinos y oportunidades a través
+        de un servicio de envíos organizado y confiable.
+      </p>
+    </div>
+
+    <!-- PRESENTACIÓN -->
+    <div class="nosotros-contenido">
+
+      <div class="nosotros-texto">
+
+        <span class="subtitulo">QUIÉNES SOMOS</span>
+
+        <h3>
+          Cada paquete lleva una historia.
+          <span>Nosotros ayudamos a llevarla a su destino.</span>
+        </h3>
+
+        <p>
+          ValExpress es una propuesta de gestión de envíos y paquetería
+          que busca facilitar el registro, organización y seguimiento
+          de paquetes mediante herramientas digitales.
+        </p>
+
+        <p>
+          Nuestro sistema permite administrar la información de
+          remitentes, destinatarios, ubicaciones y estados de los
+          envíos, haciendo que cada operación sea más sencilla
+          y ordenada.
+        </p>
+
+        <ul class="lista-caracteristicas">
+          <li *ngFor="let item of caracteristicas">
+            <span class="check">✓</span>
+            {{ item }}
+          </li>
+        </ul>
+
+        <a href="#contacto" class="btn-conocer">
+          Conoce más sobre nosotros
+          <span>→</span>
+        </a>
+
+      </div>
+
+      <!-- TARJETA VISUAL -->
+      <div class="nosotros-visual">
+
+        <div class="visual-fondo"></div>
+
+        <div class="tarjeta-principal">
+
+          <div class="visual-icono">V</div>
+
+          <span class="visual-etiqueta">VALEXPRESS</span>
+
+          <h3>
+            Tu destino,
+            <span>nuestro compromiso.</span>
+          </h3>
+
+          <p>
+            Conectamos cada envío con nuevas oportunidades.
+          </p>
+
+          <div class="visual-ruta">
+            <div class="ruta-punto">
+              <span></span>
+              <small>ORIGEN</small>
+            </div>
+
+            <div class="ruta-linea"></div>
+
+            <div class="ruta-punto">
+              <span></span>
+              <small>DESTINO</small>
+            </div>
+          </div>
+
+          <div class="visual-paquete">📦</div>
+
+        </div>
+
+        <div class="insignia-visual">
+          <span>✓</span>
+          <div>
+            <strong>Tu confianza importa</strong>
+            <small>En cada envío</small>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- MISIÓN Y VISIÓN -->
+    <div class="mision-vision">
+
+      <article class="info-card">
+        <div class="info-icono">🎯</div>
+        <span>NUESTRO PROPÓSITO</span>
+        <h3>Nuestra misión</h3>
+        <p>
+          Facilitar la gestión de envíos y paquetería mediante
+          un sistema organizado que permita registrar, consultar
+          y realizar seguimiento de los paquetes de forma sencilla.
+        </p>
+      </article>
+
+      <article class="info-card vision-card">
+        <div class="info-icono">🌎</div>
+        <span>NUESTRA PROYECCIÓN</span>
+        <h3>Nuestra visión</h3>
+        <p>
+          Ser una propuesta reconocida por brindar una gestión
+          eficiente de envíos, ofreciendo herramientas digitales
+          que mejoren la organización y el control de cada entrega.
+        </p>
+      </article>
+
+    </div>
+
+    <!-- VALORES -->
+    <div class="valores-seccion">
+
+      <div class="valores-encabezado">
+        <span class="etiqueta-seccion">LO QUE NOS IDENTIFICA</span>
+        <h3>Nuestros valores</h3>
+        <p>Los principios que guían cada una de nuestras operaciones.</p>
+      </div>
+
+      <div class="valores-grid">
+
+        <article
+          class="valor-card"
+          *ngFor="let valor of valores"
+        >
+          <div class="valor-icono">{{ valor.icono }}</div>
+          <h4>{{ valor.titulo }}</h4>
+          <p>{{ valor.descripcion }}</p>
+        </article>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

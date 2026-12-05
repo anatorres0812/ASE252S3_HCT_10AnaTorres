@@ -1,0 +1,285 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.productos {
+  padding: 100px 7%;
+  background: linear-gradient(180deg, #f3faff 0%, #ffffff 100%);
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.productos-container {
+  max-width: 1250px;
+  margin: auto;
+}
+
+/* ENCABEZADO */
+
+.productos-header {
+  max-width: 690px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 30px;
+  background: #e2f4fb;
+  color: #128bbd;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.productos-header h2 {
+  color: #153d59;
+  font-size: 42px;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  margin: 20px 0 15px;
+}
+
+.productos-header h2 span {
+  display: block;
+  color: #159bd0;
+}
+
+.productos-header p {
+  color: #758b9b;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* TARJETAS */
+
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.servicio-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 335px;
+  padding: 25px 22px;
+  background: #ffffff;
+  border: 1px solid #e1edf3;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(20,65,95,.035);
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.servicio-card:hover {
+  transform: translateY(-7px);
+  border-color: #a8dff0;
+  box-shadow: 0 15px 35px rgba(20,65,95,.09);
+}
+
+.servicio-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.servicio-numero {
+  color: #9ab2c1;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.servicio-icono {
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #e9f7fc;
+  font-size: 25px;
+}
+
+.servicio-contenido {
+  flex: 1;
+}
+
+.servicio-contenido h3 {
+  color: #153d59;
+  font-size: 18px;
+  margin: 0 0 13px;
+}
+
+.servicio-contenido p {
+  color: #7b8f9e;
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0 0 20px;
+}
+
+.servicio-caracteristica {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #55768b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.check {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  background: #e1f6ef;
+  color: #159b70;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.servicio-enlace {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 19px;
+  margin-top: 23px;
+  border-top: 1px solid #edf2f5;
+  color: #128dbd;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.servicio-enlace span {
+  font-size: 19px;
+}
+
+.servicio-enlace:hover {
+  color: #075b83;
+}
+
+/* BANNER */
+
+.productos-banner {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 65px;
+  padding: 30px 35px;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #087eae, #17618e);
+  box-shadow: 0 12px 30px rgba(8,126,174,.15);
+}
+
+.banner-icono {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: rgba(255,255,255,.15);
+  font-size: 29px;
+}
+
+.banner-texto {
+  flex: 1;
+}
+
+.banner-texto > span {
+  color: #a8eaff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.banner-texto h3 {
+  color: white;
+  font-size: 21px;
+  margin: 8px 0;
+}
+
+.banner-texto p {
+  color: #d2ebf6;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.banner-boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 15px 20px;
+  border-radius: 9px;
+  background: white;
+  color: #087eae;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .25s;
+}
+
+.banner-boton:hover {
+  transform: translateY(-3px);
+  background: #eaf8fd;
+}
+
+.banner-boton span {
+  font-size: 18px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .servicios-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .productos {
+    padding: 70px 6%;
+  }
+
+  .productos-header h2 {
+    font-size: 34px;
+  }
+
+  .servicios-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .servicio-card {
+    min-height: 290px;
+  }
+
+  .productos-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+  }
+
+  .banner-boton {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 400px) {
+  .productos-header h2 {
+    font-size: 29px;
+  }
+
+  .servicio-card {
+    padding: 22px 18px;
+  }
+}

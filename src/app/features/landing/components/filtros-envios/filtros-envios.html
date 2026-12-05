@@ -1,0 +1,189 @@
+
+<section class="filtros-container">
+
+  <div class="filtros-header">
+    <div>
+      <span class="etiqueta">VAL EXPRESS / ENVÍOS</span>
+      <h2>Buscar y filtrar envíos</h2>
+      <p>Encuentra rápidamente cualquier paquete registrado.</p>
+    </div>
+
+    <div class="icono-filtro">⌕</div>
+  </div>
+
+  <form (ngSubmit)="aplicarFiltros()">
+
+    <div class="seccion-titulo">
+      <span>01</span>
+      Información del envío
+    </div>
+
+    <div class="filtros-grid">
+
+      <div class="campo">
+        <label for="codigo">Código de seguimiento</label>
+        <input
+          id="codigo"
+          name="codigo"
+          type="text"
+          [(ngModel)]="filtros.codigo"
+          maxlength="30"
+          placeholder="Ej. VEX-00001"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="destinatario">Nombre del destinatario</label>
+        <input
+          id="destinatario"
+          name="destinatario"
+          type="text"
+          [(ngModel)]="filtros.destinatario"
+          maxlength="100"
+          placeholder="Buscar destinatario"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="tipoDocumento">Tipo de documento</label>
+        <select
+          id="tipoDocumento"
+          name="tipoDocumento"
+          [(ngModel)]="filtros.tipoDocumento"
+          (ngModelChange)="cambiarDocumento()"
+        >
+          <option value="">Todos</option>
+          <option value="DNI">DNI</option>
+          <option value="RUC">RUC</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="documento">Número de documento</label>
+        <input
+          id="documento"
+          name="documento"
+          type="text"
+          inputmode="numeric"
+          [(ngModel)]="filtros.documento"
+          [attr.maxlength]="documentoMaximo"
+          placeholder="Número de documento"
+        />
+      </div>
+
+    </div>
+
+    <div class="seccion-titulo">
+      <span>02</span>
+      Ubicación de entrega
+    </div>
+
+    <div class="filtros-grid">
+
+      <div class="campo">
+        <label for="departamento">Departamento</label>
+        <input
+          id="departamento"
+          name="departamento"
+          type="text"
+          [(ngModel)]="filtros.departamento"
+          maxlength="80"
+          placeholder="Ej. Lima"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="provincia">Provincia</label>
+        <input
+          id="provincia"
+          name="provincia"
+          type="text"
+          [(ngModel)]="filtros.provincia"
+          maxlength="80"
+          placeholder="Ej. Lima"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="distrito">Distrito</label>
+        <input
+          id="distrito"
+          name="distrito"
+          type="text"
+          [(ngModel)]="filtros.distrito"
+          maxlength="80"
+          placeholder="Ej. Miraflores"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="estado">Estado del envío</label>
+        <select
+          id="estado"
+          name="estado"
+          [(ngModel)]="filtros.estado"
+        >
+          <option value="">Todos los estados</option>
+          <option value="PENDIENTE">Pendiente</option>
+          <option value="EN_TRANSITO">En tránsito</option>
+          <option value="ENTREGADO">Entregado</option>
+          <option value="CANCELADO">Cancelado</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="seccion-titulo">
+      <span>03</span>
+      Fecha de registro
+    </div>
+
+    <div class="filtros-grid fechas">
+
+      <div class="campo">
+        <label for="fechaDesde">Desde</label>
+        <input
+          id="fechaDesde"
+          name="fechaDesde"
+          type="date"
+          [(ngModel)]="filtros.fechaDesde"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="fechaHasta">Hasta</label>
+        <input
+          id="fechaHasta"
+          name="fechaHasta"
+          type="date"
+          [(ngModel)]="filtros.fechaHasta"
+        />
+      </div>
+
+    </div>
+
+    <div class="alerta error" *ngIf="error">
+      ⚠ {{ error }}
+    </div>
+
+    <div class="alerta exito" *ngIf="mensaje">
+      ✓ {{ mensaje }}
+    </div>
+
+    <div class="acciones">
+      <button
+        type="button"
+        class="btn-limpiar"
+        (click)="limpiarFiltros()"
+      >
+        ↺ Limpiar filtros
+      </button>
+
+      <button type="submit" class="btn-buscar">
+        <span>⌕</span> Buscar envíos
+      </button>
+    </div>
+
+  </form>
+
+</section>

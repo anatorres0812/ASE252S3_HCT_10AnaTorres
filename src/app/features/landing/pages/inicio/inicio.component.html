@@ -1,0 +1,38 @@
+
+<app-navbar></app-navbar>
+
+<main>
+
+  <section id="inicio">
+    <app-hero></app-hero>
+  </section>
+
+  <section id="servicios">
+    <app-productos></app-productos>
+  </section>
+
+  <section id="promocion">
+    <app-promocion></app-promocion>
+  </section>
+
+  <section id="nosotros">
+    <app-nosotros></app-nosotros>
+  </section>
+
+  <section id="registro">
+    <app-formulario-envio
+      (envioRegistrado)="recibirEnvioRegistrado($event)">
+    </app-formulario-envio>
+  </section>
+
+  <section id="envios">
+    <app-tabla-envios></app-tabla-envios>
+  </section>
+
+  <section id="contacto">
+    <app-contacto></app-contacto>
+  </section>
+
+</main>
+
+<app-footer></app-footer>

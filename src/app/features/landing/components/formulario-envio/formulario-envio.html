@@ -1,0 +1,210 @@
+
+<div class="formulario-contenedor">
+
+  <form #formulario="ngForm"
+        (ngSubmit)="registrarEnvio()"
+        novalidate>
+
+    <div class="formulario-titulo">
+      <div>
+        <span>VALEXPRESS / REGISTRO</span>
+        <h2>Información del envío</h2>
+        <p>Completa los datos solicitados para registrar tu paquete.</p>
+      </div>
+
+      <div class="icono-paquete">📦</div>
+    </div>
+
+    <div class="seccion-titulo">
+      <span>01</span>
+      Información de las personas
+    </div>
+
+    <div class="form-grid">
+
+      <div class="campo">
+        <label>Nombre del remitente *</label>
+        <input
+          type="text"
+          name="remitente"
+          [(ngModel)]="envio.remitente"
+          required
+          minlength="3"
+          maxlength="100"
+          placeholder="Nombre completo">
+      </div>
+
+      <div class="campo">
+        <label>Teléfono de contacto *</label>
+        <input
+          type="tel"
+          name="telefono"
+          [(ngModel)]="envio.telefono"
+          required
+          maxlength="9"
+          pattern="[0-9]{9}"
+          placeholder="987654321">
+      </div>
+
+      <div class="campo">
+        <label>Nombre del destinatario *</label>
+        <input
+          type="text"
+          name="destinatario"
+          [(ngModel)]="envio.destinatario"
+          required
+          minlength="3"
+          maxlength="100"
+          placeholder="Nombre completo">
+      </div>
+
+      <div class="campo">
+        <label>Tipo de documento *</label>
+        <select
+          name="tipoDocumento"
+          [(ngModel)]="envio.tipoDocumento"
+          required>
+          <option value="DNI">DNI</option>
+          <option value="RUC">RUC</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label>Número de documento *</label>
+        <input
+          type="text"
+          name="documento"
+          [(ngModel)]="envio.documento"
+          required
+          [maxlength]="envio.tipoDocumento === 'DNI' ? 8 : 11"
+          [pattern]="envio.tipoDocumento === 'DNI' ? '[0-9]{8}' : '[0-9]{11}'"
+          placeholder="Número de documento">
+      </div>
+
+    </div>
+
+    <div class="seccion-titulo">
+      <span>02</span>
+      Información del paquete
+    </div>
+
+    <div class="form-grid">
+
+      <div class="campo">
+        <label>Peso del paquete (kg) *</label>
+        <input
+          type="number"
+          name="peso"
+          [(ngModel)]="envio.peso"
+          required
+          min="0.01"
+          max="100"
+          step="0.01"
+          placeholder="Ej. 2.5">
+      </div>
+
+      <div class="campo">
+        <label>Tipo de servicio *</label>
+        <select
+          name="tipoServicio"
+          [(ngModel)]="envio.tipoServicio"
+          required>
+          <option value="">Seleccionar servicio</option>
+          <option value="Estándar">Estándar</option>
+          <option value="Express">Express</option>
+          <option value="Prioritario">Prioritario</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="seccion-titulo">
+      <span>03</span>
+      Ubicación de entrega
+    </div>
+
+    <div class="form-grid">
+
+      <div class="campo">
+        <label>Departamento *</label>
+        <input
+          type="text"
+          name="departamento"
+          [(ngModel)]="envio.departamento"
+          required
+          placeholder="Ej. Lima">
+      </div>
+
+      <div class="campo">
+        <label>Provincia *</label>
+        <input
+          type="text"
+          name="provincia"
+          [(ngModel)]="envio.provincia"
+          required
+          placeholder="Ej. Lima">
+      </div>
+
+      <div class="campo">
+        <label>Distrito *</label>
+        <input
+          type="text"
+          name="distrito"
+          [(ngModel)]="envio.distrito"
+          required
+          placeholder="Ej. Miraflores">
+      </div>
+
+      <div class="campo campo-completo">
+        <label>Dirección de entrega *</label>
+        <input
+          type="text"
+          name="direccion"
+          [(ngModel)]="envio.direccion"
+          required
+          minlength="5"
+          maxlength="200"
+          placeholder="Avenida, calle, número y referencia">
+      </div>
+
+    </div>
+
+    <div class="mensaje error" *ngIf="error">
+      ⚠ {{ error }}
+    </div>
+
+    <div class="mensaje exito" *ngIf="exito">
+      ✓ {{ exito }}
+    </div>
+
+    <div class="codigo-generado" *ngIf="mostrarCodigo">
+      <span>CÓDIGO DE SEGUIMIENTO GENERADO</span>
+      <strong>{{ mostrarCodigo }}</strong>
+      <small>Guarda este código para consultar tu envío.</small>
+    </div>
+
+    <div class="formulario-acciones">
+
+      <button
+        type="button"
+        class="btn-limpiar"
+        (click)="limpiarFormulario()">
+        Limpiar campos
+      </button>
+
+      <button
+        type="submit"
+        class="btn-registrar"
+        [disabled]="formulario.invalid">
+        Registrar envío →
+      </button>
+
+    </div>
+
+    <p class="nota-formulario">
+      * Todos los campos son obligatorios.
+    </p>
+
+  </form>
+
+</div>

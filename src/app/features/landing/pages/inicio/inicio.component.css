@@ -1,0 +1,46 @@
+
+:host {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+main section {
+  width: 100%;
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+#inicio {
+  min-height: auto;
+}
+
+#servicios,
+#promocion,
+#nosotros,
+#registro,
+#envios,
+#contacto {
+  padding: 45px 0;
+}
+
+app-navbar,
+app-hero,
+app-productos,
+app-promocion,
+app-nosotros,
+app-formulario-envio,
+app-tabla-envios,
+app-contacto,
+app-footer {
+  display: block;
+  width: 100%;
+}
